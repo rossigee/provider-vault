@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v0.3.11] - 2026-12-25
+
+### Fixed
+- Vault request paths reject `..` segments so a crafted KV/mount path cannot traverse into `sys/*`.
+- KVSecret data, Token client tokens, Certificate private keys, and PKIConfig private keys are no longer persisted in status; secret material is returned only via ConnectionDetails.
+
+### Changed
+- Built with Go 1.27.5 (previously 1.27.4).
+- Bumped Go module dependencies. `crossplane-runtime/v2` remains on the rossigee fork `v2.5.0-dev-5`.
+
 ## [v0.3.9] - 2026-11-12
 
 ### Changed

@@ -116,15 +116,18 @@ func TestCreate(t *testing.T) {
 	})
 	defer srv.Close()
 
-	_, err := e.Create(context.Background(), cr)
+	created, err := e.Create(context.Background(), cr)
 	if err != nil {
 		t.Fatalf("Create: %v", err)
 	}
 	if cr.Status.AtProvider.Accessor != "hmac-sha256:accessor" {
 		t.Errorf("accessor = %q, want %q", cr.Status.AtProvider.Accessor, "hmac-sha256:accessor")
 	}
-	if cr.Status.AtProvider.ClientToken != "hmac-sha256:token" {
-		t.Errorf("client_token = %q, want %q", cr.Status.AtProvider.ClientToken, "hmac-sha256:token")
+	if cr.Status.AtProvider.ClientToken != "" {
+		t.Errorf("client_token leaked into status: %q", cr.Status.AtProvider.ClientToken)
+	}
+	if string(created.ConnectionDetails["token"]) != "hmac-sha256:token" {
+		t.Errorf("connection token = %q, want hmac-sha256:token", created.ConnectionDetails["token"])
 	}
 }
 
