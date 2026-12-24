@@ -255,9 +255,8 @@ func (e *external) Create(ctx context.Context, mg resource.Managed) (managed.Ext
 	if serial, ok := data["serial_number"]; ok {
 		cr.Status.AtProvider.Serial = serial.(string)
 	}
-	if pk, ok := data["private_key"]; ok {
-		cr.Status.AtProvider.PrivateKey = pk.(string)
-	}
+	// Private key is returned via ConnectionDetails, not status, to avoid
+	// storing secret material in etcd.
 
 	if len(p.IssuingCertificates) > 0 || len(p.CrlDistributionPoints) > 0 || len(p.OcspServers) > 0 {
 		if err := e.service.ConfigurePKIURLs(ctx, p.Backend, p.IssuingCertificates, p.CrlDistributionPoints, p.OcspServers); err != nil {
@@ -271,7 +270,14 @@ func (e *external) Create(ctx context.Context, mg resource.Managed) (managed.Ext
 		}
 	}
 
-	return managed.ExternalCreation{}, nil
+	cd := managed.ConnectionDetails{}
+	if pk, ok := data["private_key"].(string); ok {
+		cd["tls.key"] = []byte(pk)
+	}
+	if cert, ok := data["certificate"].(string); ok {
+		cd["tls.crt"] = []byte(cert)
+	}
+	return managed.ExternalCreation{ConnectionDetails: cd}, nil
 }
 
 func (e *external) Update(ctx context.Context, mg resource.Managed) (managed.ExternalUpdate, error) {

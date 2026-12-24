@@ -11,7 +11,7 @@ A Crossplane v2 provider for managing HashiCorp Vault resources with complete na
 
 ## Container Registry
 
-- **Primary**: `ghcr.io/rossigee/provider-vault:v0.3.5`
+- **Primary**: `ghcr.io/rossigee/provider-vault:v0.3.11`
 
 ## Overview
 
@@ -51,7 +51,7 @@ A lightweight Crossplane v2 provider for managing HashiCorp Vault resources, des
 ### Installation
 
 ```bash
-kubectl crossplane install provider ghcr.io/rossigee/provider-vault:v0.3.5
+kubectl crossplane install provider ghcr.io/rossigee/provider-vault:v0.3.11
 ```
 
 ### Configuration

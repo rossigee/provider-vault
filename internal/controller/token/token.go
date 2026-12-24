@@ -178,8 +178,9 @@ func (e *external) Create(ctx context.Context, mg resource.Managed) (managed.Ext
 	if a, ok := data["accessor"].(string); ok {
 		cr.Status.AtProvider.Accessor = a
 	}
+	var clientToken string
 	if ct, ok := data["client_token"].(string); ok {
-		cr.Status.AtProvider.ClientToken = ct
+		clientToken = ct
 	}
 	if exp, ok := data["lease_duration"].(float64); ok && exp > 0 {
 		cr.Status.AtProvider.Expiration = time.Now().Unix() + int64(exp)
@@ -187,7 +188,7 @@ func (e *external) Create(ctx context.Context, mg resource.Managed) (managed.Ext
 
 	return managed.ExternalCreation{
 		ConnectionDetails: managed.ConnectionDetails{
-			"token": []byte(cr.Status.AtProvider.ClientToken),
+			"token": []byte(clientToken),
 		},
 	}, nil
 }

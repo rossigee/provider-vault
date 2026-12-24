@@ -250,9 +250,6 @@ func updateStatus(cr *v1beta1.Certificate, data map[string]interface{}) {
 			cr.Status.AtProvider.CaChain += fmt.Sprint(c)
 		}
 	}
-	if pk, ok := data["private_key"].(string); ok {
-		cr.Status.AtProvider.PrivateKey = pk
-	}
 	if pkt, ok := data["private_key_type"].(string); ok {
 		cr.Status.AtProvider.PrivateKeyType = pkt
 	}

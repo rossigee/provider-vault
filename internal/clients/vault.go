@@ -91,6 +91,12 @@ func (c *VaultClient) request(ctx context.Context, method, reqPath string, body 
 	if err != nil {
 		return nil, errors.Wrap(err, "failed to parse base URL")
 	}
+	// Reject path traversal: no segment may be "..".
+	for _, seg := range strings.Split(reqPath, "/") {
+		if seg == ".." {
+			return nil, errors.New("invalid request path: path traversal not allowed")
+		}
+	}
 	u.Path = path.Join(u.Path, reqPath)
 
 	var reqBody io.Reader
