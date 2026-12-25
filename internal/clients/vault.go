@@ -470,13 +470,28 @@ func (c *VaultClient) EnableMount(ctx context.Context, path, engineType, descrip
 	return err
 }
 
+// isMissingMountError reports whether err is Vault's response for a path with
+// no secret engine mounted. Vault uses HTTP 400 (not 404). The mounts read
+// returns "No secret engine mount at …"; the tune endpoint often returns only
+// "invalid request".
+func isMissingMountError(err error) bool {
+	if err == nil {
+		return false
+	}
+	msg := err.Error()
+	if strings.Contains(msg, "No secret engine mount at") {
+		return true
+	}
+	return strings.Contains(msg, "status 400") && strings.Contains(msg, "invalid request")
+}
+
 func (c *VaultClient) GetMount(ctx context.Context, path string) (map[string]interface{}, error) {
 	resp, err := c.request(ctx, http.MethodGet, "/v1/sys/mounts/"+path, nil)
 	if err != nil {
 		// Vault answers 400 (not 404) for a path with no secret engine mounted.
 		// Report it as not found so Observe returns ResourceExists: false and
 		// Create runs.
-		if strings.Contains(err.Error(), "No secret engine mount at") {
+		if isMissingMountError(err) {
 			return nil, &errNotFound{err}
 		}
 		return nil, err
@@ -495,7 +510,7 @@ func (c *VaultClient) GetMount(ctx context.Context, path string) (map[string]int
 func (c *VaultClient) GetMountTune(ctx context.Context, path string) (map[string]interface{}, error) {
 	resp, err := c.request(ctx, http.MethodGet, "/v1/sys/mounts/"+path+"/tune", nil)
 	if err != nil {
-		if strings.Contains(err.Error(), "No secret engine mount at") {
+		if isMissingMountError(err) {
 			return nil, &errNotFound{err}
 		}
 		return nil, err
