@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v0.3.12] - 2026-12-25
+
+### Fixed
+- Mount Observe treats Vault's tune-endpoint 400 `invalid request` for a missing mount as not-found so Create can run (#32).
+
+### Changed
+- Install and example package pins now reference v0.3.12.
+
 ## [v0.3.11] - 2026-12-25
 
 ### Fixed

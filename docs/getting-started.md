@@ -9,7 +9,7 @@
 ## Installation
 
 ```bash
-kubectl crossplane install provider ghcr.io/rossigee/provider-vault:v0.3.11
+kubectl crossplane install provider ghcr.io/rossigee/provider-vault:v0.3.12
 ```
 
 Verify the provider is healthy:
