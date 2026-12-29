@@ -9,9 +9,9 @@ require (
 	github.com/crossplane/crossplane/apis/v2 v2.5.0
 	github.com/google/go-cmp v0.7.0
 	github.com/pkg/errors v0.9.1
-	k8s.io/api v0.37.2
-	k8s.io/apimachinery v0.37.2
-	k8s.io/client-go v0.37.2
+	k8s.io/api v0.37.4
+	k8s.io/apimachinery v0.37.4
+	k8s.io/client-go v0.37.4
 	sigs.k8s.io/controller-runtime v0.25.3
 	sigs.k8s.io/controller-tools v0.23.0
 )
