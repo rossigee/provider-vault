@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- `--max-reconcile-rate` now limits the rate of reconciles across all controllers. The global rate limiter was created but never applied, so the flag only set the number of concurrent reconciles per controller and polling could burst past the request limit of a proxy in front of Vault. The limiter allows bursts of 10 times the rate.
+
 ## [v0.3.12] - 2026-12-25
 
 ### Fixed
